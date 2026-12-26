@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobRadar</title>
+<style>
+:root{--fond:#fff;--cote:#f3f3f0;--carte:#fff;--encre:#181817;--doux:#5d5d58;--trait:#dddcd6;--accent:#a9d0ff;--vert:#1a6b42;--vert-p:#e3f3ea;--brique:#a92c1f;--brique-p:#fbe8e4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fond:#171716;--cote:#1f1f1d;--carte:#2a2a28;--encre:#f1f0ec;--doux:#aaa9a2;--trait:#383834;--vert:#79d1a2;--vert-p:#19382a;--brique:#f39a8d;--brique-p:#43221d;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}h1,h2,h3,p,ul{margin:0}ul{padding-left:18px}:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid var(--trait);flex-wrap:wrap}header h1{font-size:18px;margin-right:12px}
+#nav{display:flex;gap:4px;margin-right:auto}#nav button{border:0;background:none;border-radius:8px;padding:8px 12px;color:var(--doux);font-weight:500}#nav button[aria-current=page]{background:var(--cote);color:var(--encre);font-weight:600}
+.pastille{background:var(--accent);color:#181817;border-radius:20px;padding:0 7px;font-size:13px;font-weight:700;margin-left:6px}
+.etapes{display:flex;gap:4px;padding:10px 24px;border-bottom:1px solid var(--trait);overflow-x:auto}.etapes button{border:0;background:none;border-radius:20px;padding:7px 14px;white-space:nowrap;color:var(--doux);font-weight:500}.etapes button[aria-pressed=true]{background:var(--encre);color:var(--fond);font-weight:600}.etapes span{opacity:.7;margin-left:3px}
+.b{border:1px solid var(--trait);background:var(--carte);border-radius:9px;padding:8px 14px;font-weight:500;display:inline-block;text-decoration:none;color:inherit}.b:hover{border-color:var(--encre)}.b.p{background:var(--encre);border-color:var(--encre);color:var(--fond);font-weight:600}.b.n{border-color:transparent;background:none;color:var(--doux)}.b.oui{background:var(--accent);border-color:var(--accent);color:#181817}.b:disabled{opacity:.6;cursor:wait}
+.duo{display:grid;grid-template-columns:390px minmax(0,1fr)}.gauche{background:var(--cote);border-right:1px solid var(--trait);height:calc(100vh - var(--h,125px));overflow:auto;padding:14px 8px 20px}.droite{height:calc(100vh - var(--h,125px));overflow:auto;padding:28px 36px 60px;overflow-wrap:anywhere}
+.outils{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 10px}.outils>input,.outils>details{grid-column:1/-1}.outils details{color:var(--doux);font-size:14px}.outils details[open]{display:grid;gap:8px}
+.info{color:var(--doux);font-size:14px}.gauche .info.r{padding:0 8px 10px}
+.offre{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:11px 12px;margin-bottom:4px}.offre:hover{background:var(--carte)}.offre[aria-pressed=true]{background:var(--carte);border-color:var(--trait);box-shadow:0 2px 8px #0000000f}.offre b{display:block;line-height:1.35}
+.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:14px;color:var(--doux)}
+.niv{font-size:14px;font-weight:700;border-radius:4px;padding:1px 7px;color:var(--encre);border:1px solid var(--trait)}.niv.fort{background:var(--accent);border-color:var(--accent);color:#181817}.niv.bas{font-weight:500;color:var(--doux)}
+.puce{font-size:14px;border-radius:5px;padding:1px 8px}.puce.v{background:var(--vert-p);color:var(--vert)}.puce.r{background:var(--brique-p);color:var(--brique)}
+.fiche{max-width:800px}.fiche h2{font-size:27px;line-height:1.25}.fiche h3{font-size:18px;margin:26px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.pourquoi{list-style:none;padding:0;display:grid;gap:6px}.pourquoi li{padding-left:28px;position:relative}.pourquoi li::before{content:"!";position:absolute;left:5px;font-weight:700;color:var(--brique)}.pourquoi li.ok::before{content:"✓";left:2px;color:var(--vert)}
+.texte,.sortie{white-space:pre-wrap}.sortie{background:var(--cote);border-radius:9px;padding:16px;margin:8px 0}.avis{background:var(--brique-p);color:var(--brique);padding:10px 14px;border-radius:9px;margin:14px 0}
+.onglets{display:flex;gap:4px;border-bottom:1px solid var(--trait);overflow-x:auto;margin-bottom:14px}.onglets button{border:0;background:none;padding:8px 12px;color:var(--doux);white-space:nowrap;border-bottom:3px solid transparent}.onglets button[aria-selected=true]{color:var(--encre);font-weight:600;border-color:var(--accent)}
+.centre{max-width:760px;margin:0 auto;padding:30px 20px 60px}.centre>h2{font-size:26px;margin-bottom:18px}.rdv{display:grid;grid-template-columns:64px 1fr;gap:18px;border-top:1px solid var(--trait);padding:20px 0}.rdv time{text-align:center;font-size:30px;font-weight:700;line-height:1.1}.rdv time small{display:block;font-size:14px;font-weight:400;color:var(--doux)}
+form{display:grid;gap:16px}.bloc{border:1px solid var(--trait);border-radius:12px;padding:20px;display:grid;gap:14px;margin-bottom:16px}.bloc h3{font-size:18px}label{display:grid;gap:5px;font-weight:600}label span,.aide{font-weight:400;color:var(--doux);font-size:14px}
+input:not([type=checkbox]),textarea,select{border:1px solid var(--trait);background:var(--carte);border-radius:9px;padding:8px 11px;width:100%;font-weight:400;min-width:0}textarea{min-height:84px;resize:vertical}label.c{display:flex;gap:10px;align-items:start;font-weight:400}label.c input{width:18px;height:18px;margin-top:3px;flex:none}
+.retour{display:none}#mot{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--encre);color:var(--fond);padding:10px 18px;border-radius:9px}#mot:empty{display:none}
+@media(max-width:860px){header{padding:10px 14px}header h1{margin-right:auto}#nav{order:3;width:100%}.etapes{padding:9px 10px}.duo{display:block}.gauche,.droite{height:auto;border:0}.droite{padding:18px 16px 60px}.duo.ouvert .gauche,.duo:not(.ouvert) .droite,.clavier{display:none}.gauche{min-height:80vh}.retour{display:inline-block;margin-bottom:14px}.large{display:none}}
+.choix{display:flex;gap:8px;flex-wrap:wrap}.choix label{display:block;font-weight:500;position:relative}.choix input{position:absolute;opacity:0;width:1px;height:1px}.choix span{display:block;border:1px solid var(--trait);border-radius:9px;padding:8px 14px;color:var(--encre);font-size:16px;cursor:pointer}.choix input:checked+span{background:var(--accent);border-color:var(--accent);color:#181817;font-weight:600}.choix input:focus-visible+span{outline:3px solid #3b82f6;outline-offset:2px}
+.bilan{position:sticky;top:0;z-index:1;background:var(--encre);color:var(--fond);border-radius:10px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.bilan .b{background:var(--fond);color:var(--encre)}
+.cartes{display:grid;gap:8px}.cartes label{display:flex;gap:12px;font-weight:400;border:1px solid var(--trait);border-radius:10px;padding:12px 14px;cursor:pointer}.cartes label:has(input:checked){border-color:var(--encre);box-shadow:inset 0 0 0 1px var(--encre)}.cartes input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--encre)}.cartes b{display:block}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.deux{grid-template-columns:1fr}#nav button{padding:8px 9px}}
+</style>
+</head>
+<body>
+<header><h1>JobRadar</h1><nav id="nav" aria-label="Menu"></nav><button class="b n large" id="coller">Ajouter une annonce</button><button class="b" id="chercher"></button></header><main id="main"></main>
+<div id="mot" role="status"></div>
+<script>
+const $ = s => document.querySelector(s);
+let etat = null, vue = "offres", etape = "voir", onglet = "analyse", choisie = null, filtre = { q: "", lieu: "", tri: "note", min: 0 }, attente = "", erreur = "", minuteur;
+const NOMS = { nouvelle: "À trier", gardee: "Gardée", postulee: "Candidature envoyée", entretien: "Entretien", acceptee: "Offre reçue", refusee: "Refusée", ignoree: "Ignorée" };
+const GENRES = { analyse: "Analyser avec mon CV", email: "Écrire l'e-mail", cv: "Adapter mon CV", entretien: "Préparer l'entretien" };
+
+function h(nom, att = {}, ...enfants) {
+  const n = document.createElement(nom);
+  for (const [k, v] of Object.entries(att)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "value" || k === "checked") n[k] = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  n.append(...enfants.flat(3).filter(e => e != null && e !== false && e !== ""));
+  return n;
+}
+const lien = u => /^https?:\/\//i.test(u || "") ? u : null;
+const jour = d => d && !isNaN(new Date(d)) ? new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : "";
+const dire = t => { $("#mot").textContent = t; clearTimeout(minuteur); minuteur = setTimeout(() => $("#mot").textContent = "", 3500); };
+
+async function envoyer(chemin, corps, message) {
+  try {
+    const r = await fetch("/api/" + chemin, corps ? { method: "POST", headers: { "Content-Type": "application/json", "X-JobRadar": "1" }, body: JSON.stringify(corps) } : {});
+    const d = await r.json();
+    if (!r.ok) throw Error(d.erreur);
+    etat = d; erreur = ""; if (message) dire(message);
+    return true;
+  } catch (e) { erreur = e instanceof TypeError ? "L'application ne répond plus : relance « python jobradar.py page »." : e.message; return false; }
+}
+async function agir(chemin, corps, message, pendant = "") { attente = pendant; if (pendant) dessiner(); const ok = await envoyer(chemin, corps, message); attente = ""; dessiner(); return ok; }
+
+const bonne = o => !o.ecartee.length;
+const ETAPES = { voir: ["À voir", o => bonne(o) && o.statut === "nouvelle"], gardees: ["Gardées", o => bonne(o) && o.statut === "gardee"], postule: ["Postulé", o => bonne(o) && o.statut === "postulee"], entretiens: ["Entretiens", o => bonne(o) && o.statut === "entretien"],
+  closes: ["Closes", o => bonne(o) && ["acceptee", "refusee"].includes(o.statut)], ecartees: ["Écartées", o => !bonne(o) || o.statut === "ignoree"], toutes: ["Toutes", () => true] };
+const plat = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function visibles() {
+  const l = etat.offres.filter(o => ETAPES[etape][1](o) && plat(o.titre + " " + o.entreprise).includes(plat(filtre.q.trim())) && (!filtre.lieu || o.lieu === filtre.lieu) && o.note >= filtre.min);
+  return filtre.tri === "date" ? l.sort((a, b) => String(b.date).localeCompare(a.date)) : l.sort((a, b) => b.note - a.note);
+}
+function niveau(o) { const [n, c] = o.note >= 70 ? ["Très adaptée", "fort"] : o.note >= 45 ? ["Adaptée", ""] : ["Peu adaptée", "bas"]; return h("span", { class: "niv " + c }, `${n} ${o.note}`); }
+function depuis(d) { const n = Math.round((new Date(new Date().toDateString()) - new Date(new Date(d).toDateString())) / 864e5); return !d ? "" : n <= 0 ? "Aujourd'hui" : n === 1 ? "Hier" : `Il y a ${n} jours`; }
+const teletravail = o => o.teletravail === "complet" ? "Télétravail complet" : o.teletravail ? "Télétravail" : "";
+const choisir = id => { choisie = id; dessiner(); if (innerWidth <= 860) scrollTo(0, 0); };
+function carte(o) {
+  return h("button", { class: "offre", "aria-pressed": String(choisie === o.id), onclick: () => choisir(o.id) }, h("b", {}, o.titre), h("span", { class: "info" }, [o.entreprise || "Entreprise non indiquée", o.lieu].join(", ")),
+    h("span", { class: "ligne" }, niveau(o), teletravail(o) && h("span", {}, teletravail(o)), h("span", {}, depuis(o.date))), o.ecartee.map(r => h("span", { class: "puce r", style: "display:inline-block;margin-top:6px" }, r)));
+}
+function sortie(o, genre) {
+  const t = o.textes[genre]; if (!t) return null;
+  if (genre === "cv") {
+    const c = JSON.parse(t);
+    return h("div", { class: "sortie" }, h("b", {}, "Ton CV adapté est prêt."), c.a_verifier.length ? "\nÀ vérifier, absent de ton CV d'origine : " + c.a_verifier.join(", ") : "\nAucun ajout repéré par rapport à ton CV d'origine. Relis-le quand même.", h("div", { class: "actions" }, h("a", { class: "b", href: "/cv/" + o.id, target: "_blank" }, "Ouvrir et enregistrer en PDF")));
+  }
+  return h("div", { class: "sortie" }, t, h("div", { class: "actions" }, h("button", { class: "b", onclick: () => navigator.clipboard.writeText(t).then(() => dire("Copié")) }, "Copier")));
+}
+const classer = (o, s) => agir("modifier", { id: o.id, statut: o.statut === s ? "nouvelle" : s }, o.statut === s ? "Remise à voir" : { gardee: "Offre gardée", postulee: "Candidature notée", ignoree: "Offre écartée" }[s] || NOMS[s]);
+function fiche(o) {
+  if (!o) return h("p", { class: "info" }, "Choisis une offre dans la liste.");
+  const st = (s, nom, cls = "") => h("button", { class: `b ${o.statut === s ? "oui" : cls}`, "aria-pressed": String(o.statut === s), onclick: () => classer(o, s) }, nom);
+  const g = onglet, faite = o.textes[g];
+  return h("article", { class: "fiche" }, h("button", { class: "b retour", onclick: () => choisir(null) }, "← Retour"),
+    h("h2", {}, o.titre), h("p", {}, [o.entreprise || "Entreprise non indiquée", o.lieu].join(", ")), h("p", { class: "ligne" }, o.contrat && h("span", { class: "puce " + (o.contrat === "CDI" ? "v" : "r") }, o.contrat), [o.salaire, teletravail(o), depuis(o.date), o.source].filter(Boolean).join(" · ")),
+    o.ecartee.length ? h("div", { class: "avis" }, h("b", {}, "Écartée : "), o.ecartee.join(", "), h("div", { class: "actions", style: "margin-bottom:0" }, h("button", { class: "b", onclick: () => agir("modifier", { id: o.id, forcee: true, statut: "nouvelle" }, "Offre reprise") }, "La reprendre quand même"))) :
+      h("div", { class: "actions" }, lien(o.url) && h("a", { class: "b p", href: lien(o.url), target: "_blank", rel: "noopener noreferrer" }, "Ouvrir la candidature ↗"), st("gardee", "Garder"), st("postulee", "J'ai postulé"), st("ignoree", "Pas intéressé", "n")),
+    h("h3", {}, "Pourquoi ce score", niveau(o)), h("ul", { class: "pourquoi" }, o.detail.map(d => h("li", { class: d.ok ? "ok" : "" }, d.texte))),
+    h("h3", {}, "Description du poste"), h("p", { class: "texte" }, o.description || "Texte non fourni par le site."),
+    bonne(o) && [h("h3", {}, "Préparer la candidature"), h("div", { class: "onglets", role: "tablist" }, Object.entries({ analyse: "Ce qui manque", cv: "CV", email: "E-mail", entretien: "Entretien" }).map(([k, n]) => h("button", { role: "tab", "aria-selected": String(g === k), onclick: () => { onglet = k; dessiner(); } }, n))),
+      sortie(o, g), h("button", { class: "b", disabled: !!attente, onclick: () => agir("rediger", { id: o.id, genre: g }, "C'est prêt", g) }, attente === g ? "Claude écrit…" : faite ? "Refaire" : GENRES[g])],
+    bonne(o) && !["nouvelle", "ignoree"].includes(o.statut) && [h("h3", {}, "Suivi"), h("div", { class: "actions" }, st("entretien", "Entretien prévu"), st("acceptee", "Offre reçue"), st("refusee", "Refusée")),
+      o.statut === "entretien" && h("label", {}, "Date de l'entretien", h("input", { type: "datetime-local", value: o.entretien, onchange: e => agir("modifier", { id: o.id, entretien: e.target.value }, "Date enregistrée") })),
+      h("label", { style: "margin-top:12px" }, "Mes notes", h("textarea", { value: o.memo, onchange: e => envoyer("modifier", { id: o.id, memo: e.target.value }, "Notes enregistrées") }))]);
+}
+function liste() {
+  const l = visibles(), r = etat.recherche, pannes = Object.entries(r?.sources || {}).filter(([, v]) => typeof v === "string");
+  return [r && h("p", { class: "info r" }, `Dernière recherche : ${new Date(r.quand).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}. ` + pannes.map(([n, v]) => `${n} : ${v}.`).join(" ")), l.map(carte), !l.length && h("p", { class: "info r" }, "Aucune offre ici."), l.length > 0 && h("p", { class: "info r clavier" }, h("b", {}, "J K"), " naviguer, ", h("b", {}, "G"), " garder, ", h("b", {}, "X"), " pas intéressé")];
+}
+const VUES = {
+  offres() {
+    const l = visibles(); if (!etat.offres.some(o => o.id === choisie)) choisie = null; if (!choisie && innerWidth > 860) choisie = l[0]?.id || null;
+    const zone = h("div", {}, liste()), change = (k, v) => { filtre[k] = v; choisie = null; if (k !== "q") return dessiner(); zone.replaceChildren(...liste().flat(3).filter(Boolean)); };
+    const choix = (k, nom, os) => h("select", { "aria-label": nom, onchange: e => change(k, k === "min" ? +e.target.value : e.target.value) }, Object.entries(os).map(([v, n]) => h("option", { value: v, selected: String(filtre[k]) === v }, n)));
+    return [h("div", { class: "etapes" }, Object.entries(ETAPES).map(([k, [n, f]]) => h("button", { "aria-pressed": String(etape === k), onclick: () => { etape = k; choisie = null; dessiner(); } }, n, h("span", {}, " " + etat.offres.filter(f).length)))),
+      h("div", { class: "duo" + (choisie ? " ouvert" : "") }, h("section", { class: "gauche" }, h("div", { class: "outils" }, h("input", { type: "search", placeholder: "Chercher un poste, une entreprise", "aria-label": "Chercher", value: filtre.q, oninput: e => change("q", e.target.value) }),
+        choix("lieu", "Lieu", { "": "Tous les lieux", ...Object.fromEntries([...new Set(etat.offres.map(o => o.lieu))].sort().map(x => [x, x])) }), choix("tri", "Trier", { note: "Meilleures", date: "Récentes" }),
+        h("details", { open: filtre.min > 0 }, h("summary", {}, "Plus de filtres"), choix("min", "Score minimum", { 0: "Tous les scores", 45: "Adaptée ou mieux", 70: "Très adaptée seulement" }))), zone), h("section", { class: "droite" }, erreur && h("div", { class: "avis", role: "alert" }, erreur), fiche(etat.offres.find(o => o.id === choisie))))];
+  },
+  entretiens() {
+    const l = etat.offres.filter(ETAPES.entretiens[1]).sort((a, b) => String(a.entretien).localeCompare(b.entretien));
+    return h("div", { class: "centre" }, h("h2", {}, "Entretiens"), l.map(o => { const d = o.entretien && new Date(o.entretien); return h("article", { class: "rdv" }, h("time", {}, d ? String(d.getDate()) : "?", h("small", {}, d ? d.toLocaleDateString("fr-FR", { month: "short" }) : "date")), h("div", {}, h("b", {}, `${o.entreprise}, ${o.titre}`), h("p", { class: "info" }, d ? d.toLocaleString("fr-FR", { weekday: "long", hour: "2-digit", minute: "2-digit" }) : "Date à préciser"), h("div", { class: "actions" }, h("button", { class: "b p", onclick: () => { vue = "offres"; etape = "entretiens"; onglet = "entretien"; choisir(o.id); } }, "Préparer l'entretien")), o.textes.entretien && h("div", { class: "sortie" }, o.textes.entretien))); }), !l.length && h("p", { class: "info" }, "Aucun entretien prévu."));
+  },
+  coller() {
+    const f = h("form", { class: "bloc", onsubmit: async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)); if (await envoyer("offre", d, "Annonce ajoutée")) { vue = "offres"; etape = "toutes"; filtre = { q: d.titre, lieu: "", tri: "note", min: 0 }; choisie = null; dessiner(); } else dire(erreur); } },
+      h("p", { class: "aide" }, "Copie ici une annonce vue sur LinkedIn, un site d'entreprise ou ailleurs. Elle passe par les mêmes filtres."),
+      h("label", {}, "Titre du poste", h("input", { name: "titre", required: true })), h("label", {}, "Entreprise", h("input", { name: "entreprise" })), h("label", {}, "Lieu", h("input", { name: "lieu" })), h("label", {}, "Lien", h("input", { name: "url", type: "url" })), h("label", {}, "Texte de l'annonce", h("textarea", { name: "description", required: true, style: "min-height:220px" })),
+      h("div", { class: "actions" }, h("button", { class: "b p" }, "Ajouter"), h("button", { type: "button", class: "b", onclick: () => { vue = "offres"; dessiner(); } }, "Annuler")));
+    return [h("div", { class: "tete" }, h("h2", {}, "Ajouter une annonce")), f];
+  },
+  profil() {
+    const p = etat.profil, virgules = v => v.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+    const f = h("form", { onsubmit: e => { e.preventDefault(); const d = new FormData(f); agir("profil", { metiers: virgules(d.get("metiers")), competences: virgules(d.get("competences")), annees: +d.get("annees") }, "Profil enregistré"); } },
+      h("div", { class: "bloc" }, h("h3", {}, "Mon métier"),
+        h("label", {}, "Métiers", h("span", {}, "Séparés par des virgules"), h("input", { name: "metiers", value: p.metiers.join(", "), placeholder: "Ingénieur DevOps, SRE" })), h("label", {}, "Compétences", h("textarea", { name: "competences", value: p.competences.join(", ") })),
+        h("label", {}, "Années d'expérience", h("input", { name: "annees", type: "number", min: 0, max: 60, value: p.annees }))),
+      h("div", {}, h("button", { class: "b p" }, "Enregistrer mon profil")));
+    return [h("div", { class: "tete" }, h("h2", {}, "Mon profil")),
+      h("div", { class: "bloc" }, h("h3", {}, "Mon CV"), h("p", { class: "aide" }, p.cv ? `CV enregistré (${p.cv.length} caractères). Il reste sur cet ordinateur ; son texte part à Claude seulement quand tu demandes une rédaction.` : "PDF, Word ou texte, 4 Mo maximum. Tes compétences seront repérées toutes seules."),
+        h("input", { type: "file", accept: ".pdf,.docx,.txt,.md", "aria-label": "Choisir mon CV", onchange: e => { const x = e.target.files[0]; if (!x) return; const r = new FileReader(); r.onload = () => agir("cv", { nom: x.name, contenu: r.result.split(",")[1] || "" }, "CV enregistré"); r.readAsDataURL(x); } }), p.cv && h("details", {}, h("summary", {}, "Voir le texte lu"), h("div", { class: "sortie" }, p.cv))), f];
+  }
+};
+const LANGUES = { francais: "Français", anglais: "Anglais", arabe: "Arabe", espagnol: "Espagnol", allemand: "Allemand", italien: "Italien" };
+const ZONES = { paris: "Paris", petite: "Petite couronne", idf: "Toute l'Île-de-France", france: "Toute la France", autre: "Autre ville" };
+VUES.reglages = () => {
+  const p = etat.profil, garder = async d => { Object.assign(p, d); const ok = await envoyer("profil", d, "Réglage enregistré"); if (!ok || "zone" in d) dessiner(); else if (vue === "reglages") $(".bilan").replaceWith(compteur()); }, liste = v => v.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+  const boutons = (cle, options, multiple) => h("div", { class: "choix" }, Object.entries(options).map(([v, n]) => h("label", {}, h("input", { type: multiple ? "checkbox" : "radio", name: cle, checked: multiple ? p[cle].includes(v) : String(p[cle]) === v, onchange: e => garder({ [cle]: multiple ? (e.target.checked ? [...p[cle], v] : p[cle].filter(x => x !== v)) : typeof p[cle] === "number" ? +v : v }) }), h("span", {}, n))));
+  const cartes = (cle, options) => h("div", { class: "cartes" }, options.map(([v, n, aide]) => h("label", {}, h("input", { type: "radio", name: cle, checked: p[cle] === v, onchange: () => garder({ [cle]: v }) }), h("div", {}, h("b", {}, n), h("span", { class: "aide" }, aide)))));
+  const texte = (cle, nom, aide) => h("label", {}, nom, aide && h("span", {}, aide), h("input", { value: Array.isArray(p[cle]) ? p[cle].join(", ") : p[cle], onchange: e => garder({ [cle]: Array.isArray(p[cle]) ? liste(e.target.value) : e.target.value }) }));
+  const source = (v, n, aide) => h("label", { class: "c" }, h("input", { type: "checkbox", checked: p.sources.includes(v), onchange: e => garder({ sources: e.target.checked ? [...p.sources, v] : p.sources.filter(x => x !== v) }) }), h("div", {}, n, h("div", { class: "aide" }, aide)));
+  const bloc = (titre, ...c) => h("section", { class: "bloc" }, h("h3", {}, titre), c);
+  const compteur = () => { const ok = etat.offres.filter(bonne).length, non = etat.offres.length - ok; return h("div", { class: "bilan", role: "status" }, h("span", {}, h("b", {}, `${ok} offre${ok > 1 ? "s" : ""}`), ` correspond${ok > 1 ? "ent" : ""}, ${non} écartée${non > 1 ? "s" : ""}`), h("button", { class: "b", onclick: () => { vue = "offres"; etape = "voir"; dessiner(); } }, "Voir les offres")); };
+    const cles = h("form", { class: "bloc", onsubmit: e => { e.preventDefault(); agir("cles", Object.fromEntries(new FormData(cles)), "Identifiants enregistrés"); } }, h("h3", {}, "Identifiants France Travail"), h("p", { class: "aide" }, etat.cles ? "Déjà enregistrés sur cet ordinateur. Remplis de nouveau pour les remplacer." : "Crée un compte gratuit sur francetravail.io, puis une application avec l'API Offres d'emploi. Les identifiants restent sur cet ordinateur."), h("label", {}, "Identifiant client", h("input", { name: "id", required: true, autocomplete: "off" })), h("label", {}, "Clé secrète", h("input", { name: "secret", type: "password", required: true, autocomplete: "off" })), h("div", {}, h("button", { class: "b" }, "Enregistrer les identifiants")));
+  return [h("h2", {}, "Réglages"), compteur(), h("p", { class: "aide", style: "margin-bottom:16px" }, "Les choix s'appliquent tout de suite aux offres déjà trouvées. Si tu élargis tes critères, relance une recherche."),
+    bloc("Où", boutons("zone", ZONES), p.zone === "autre" && texte("ville", "Ville", "La recherche couvre aussi 20 km autour"), h("b", {}, "Télétravail"), boutons("teletravail", { peu_importe: "Peu importe", possible: "Au moins un peu", complet: "100 %" })),
+    bloc("Type de contrat", boutons("contrats", { CDI: "CDI", CDD: "CDD", Freelance: "Freelance", "Intérim": "Intérim", Alternance: "Alternance", Stage: "Stage" }, true)),
+    bloc("Type d'employeur", cartes("employeur", [["direct", "Employeur direct seulement", "Le client final. Les ESN et les cabinets sont écartés."], ["tous", "Employeur direct et ESN", "Tout est gardé. Les ESN portent une étiquette."], ["esn", "ESN seulement", "Seulement les sociétés de services."]]), h("details", {}, h("summary", {}, "Corriger le filtre"), h("div", { style: "display:grid;gap:14px;margin-top:12px" }, texte("entreprises_bloquees", "Entreprises à toujours écarter"), texte("entreprises_ok", "Entreprises à ne jamais compter comme ESN")))),
+    bloc("Langues", h("p", { class: "aide" }, "Coche les langues que tu acceptes de voir exigées dans une annonce."), boutons("langues", LANGUES, true), h("b", {}, "Si l'annonce exige une autre langue"), boutons("autre_langue", { ecarter: "L'écarter", baisser: "Baisser son score" })),
+    bloc("Salaire et expérience", h("div", { class: "deux" }, h("label", {}, "Salaire minimum", h("span", {}, "Brut par an, en k€. 0 = pas de minimum"), h("input", { type: "number", min: 0, max: 500, step: 5, value: p.salaire_min, onchange: e => garder({ salaire_min: +e.target.value }) })), h("label", {}, "Expérience demandée au maximum", h("span", {}, "En années. 0 = pas de limite"), h("input", { type: "number", min: 0, max: 30, value: p.annees_max, onchange: e => garder({ annees_max: +e.target.value }) }))), h("p", { class: "aide" }, "Une annonce sans salaire affiché reste visible.")),
+    bloc("Mots-clés", texte("mots_exclus", "Écarter si le titre contient", "Séparés par des virgules"), texte("mots_requis", "Garder seulement si l'annonce contient", "Un de ces mots suffit. Vide = pas de condition")),
+    bloc("Recherche", h("b", {}, "Annonces publiées depuis"), boutons("jours", { 1: "24 heures", 7: "7 jours", 14: "14 jours", 31: "1 mois" }), h("b", {}, "Sites"), source("france_travail", "France Travail", "Officiel et gratuit, avec des identifiants."), source("indeed", "Indeed", "Le site peut bloquer la lecture automatique."), source("linkedin", "LinkedIn", "Lecture automatique interdite par ses conditions. À toi de décider.")), cles,
+    h("button", { class: "b n", onclick: () => agir("remettre", {}, "Réglages d'origine remis") }, "Remettre les réglages d'origine")];
+};
+function dessiner() {
+  const g = $(".gauche")?.scrollTop || 0, dr = $(".droite")?.scrollTop || 0, avant = dessiner.id;
+  const n = etat.offres.filter(ETAPES.entretiens[1]).length;
+  $("#nav").replaceChildren(...Object.entries({ offres: "Offres", entretiens: "Entretiens", profil: "Profil", reglages: "Réglages" }).map(([k, nom]) => h("button", { "aria-current": (vue === "coller" ? "offres" : vue) === k ? "page" : null, onclick: () => { vue = k; erreur = ""; dessiner(); } }, nom, k === "entretiens" && n > 0 && h("span", { class: "pastille" }, String(n)))));
+  $("#chercher").textContent = attente === "chercher" ? "Recherche en cours…" : "Chercher des offres"; $("#chercher").disabled = !!attente;
+  const haut = scrollY, meme = dessiner.vue === vue; dessiner.vue = vue; const c = VUES[vue](); $("#main").replaceChildren(...(vue === "offres" || vue === "entretiens" ? [c] : [h("div", { class: "centre" }, erreur && h("div", { class: "avis", role: "alert" }, erreur), c)]).flat(3).filter(Boolean));
+  document.documentElement.style.setProperty("--h", ($(".duo")?.offsetTop || 125) + "px");
+  if ($(".gauche")) { $(".gauche").scrollTop = g; if (avant === choisie) $(".droite").scrollTop = dr; } dessiner.id = choisie; if (vue !== "offres") scrollTo(0, meme ? haut : 0);
+}
+$("#chercher").onclick = () => { vue = "offres"; agir("chercher", {}, "Recherche terminée", "chercher"); };
+$("#coller").onclick = () => { vue = "coller"; dessiner(); };
+addEventListener("keydown", e => {
+  if (vue !== "offres" || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const l = visibles(), i = l.findIndex(o => o.id === choisie), k = e.key.toLowerCase();
+  if (k === "j" && l[i + 1]) choisir(l[i + 1].id); else if (k === "k" && i > 0) choisir(l[i - 1].id);
+  else if ((k === "g" || k === "x") && l[i] && bonne(l[i])) { const o = l[i]; choisie = (l[i + 1] || l[i - 1])?.id || null; classer(o, k === "g" ? "gardee" : "ignoree"); }
+});
+(async () => { if (await envoyer("etat")) dessiner(); else $("#main").replaceChildren(h("div", { class: "avis" }, erreur)); })();
+</script>
+</body>
+</html>

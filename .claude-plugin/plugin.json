@@ -1,0 +1,7 @@
+{
+  "name": "jobradar",
+  "version": "1.0.0",
+  "description": "Trouver un CDI chez l'employeur final : recherche d'offres en France, filtre sans ESN, note sur 100, CV et e-mail adaptés avec Claude, suivi des candidatures.",
+  "author": { "name": "Bassam Raouafi" },
+  "license": "MIT"
+}

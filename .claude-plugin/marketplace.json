@@ -1,0 +1,14 @@
+{
+  "name": "jobradar",
+  "description": "Trouver un CDI chez l'employeur final, avec Claude.",
+  "owner": {
+    "name": "Bassam Raouafi"
+  },
+  "plugins": [
+    {
+      "name": "jobradar",
+      "source": "./",
+      "description": "Trouver un CDI chez l'employeur final, avec Claude."
+    }
+  ]
+}
